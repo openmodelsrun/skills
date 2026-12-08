@@ -1,0 +1,28 @@
+id: server-render-cache-review
+name: Server Rendering Cache Review
+description: >-
+  Maps the browser, edge, framework, and API cache layers for server-rendered
+  routes. Checks whether locale, filters, authentication, and UTC period boundaries
+  belong in cache keys, then defines freshness and isolation checks for deploys.
+category: development
+tags: [server-rendering, cache-keys, cache-invalidation, nextjs, freshness]
+author: {name: OpenModels Community, github: openmodelsrun, url: https://openmodels.run}
+recommended_models: [gpt-6-2-sol, claude-opus-5-5, gpt-6-1-terra]
+modalities: {input: [text, code, file], output: [text]}
+complexity: advanced
+use_cases:
+  - Reviewing stale statistics on a server-rendered catalog
+  - Verifying cache separation across locale and query parameters
+  - Designing a verification plan for content that rolls over at a time boundary
+example_prompt: |
+  Review caching for [routes, rendering behavior, fetch options, Nginx/CDN policy,
+  cache keys, invalidation events, sample response headers].
+
+  Map each layer and its owner. Compare real keys with dimensions the responses
+  vary on, including user scope and dates. Document unknowns, invalidation timing,
+  and the smallest regression check for each risk. Use ordinary requests only;
+  do not purge caches, use private data, or run a load test.
+related_skills: [caching-strategy-designer, performance-optimization, timezone-handling-auditor]
+compatible_tools: [any]
+created_at: "2026-12-08T00:00:00.000Z"
+updated_at: "2026-12-08T00:00:00.000Z"

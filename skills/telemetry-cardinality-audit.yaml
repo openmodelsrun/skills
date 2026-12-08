@@ -1,0 +1,29 @@
+id: telemetry-cardinality-audit
+name: Telemetry Cardinality Audit
+description: >-
+  Reviews metric series growth caused by high-cardinality labels and attributes.
+  Estimates which dimension combinations drive volume, protects important
+  alert and SLO groupings, and proposes safer aggregation without losing
+  investigation context held in logs or traces.
+category: ops
+tags: [metrics, opentelemetry, cardinality, observability, slo]
+author: {name: OpenModels Community, github: openmodelsrun, url: https://openmodels.run}
+recommended_models: [gpt-6-2-sol, claude-opus-5-5, gpt-6-1-terra]
+modalities: {input: [text, file, code], output: [text]}
+complexity: advanced
+use_cases:
+  - Investigating a jump in active time series or telemetry spend
+  - Reviewing instrumentation before adding a new metric dimension
+  - Reducing series without breaking dashboards, alerts, or SLO calculations
+example_prompt: |
+  Review these metrics: [series counts, sampled dimensions, instrumentation,
+  current queries, SLOs, cost and cardinality budgets].
+
+  Rank the series drivers with estimates or measured counts. Distinguish label
+  cardinality from event volume. Recommend bounded alternative dimensions and
+  where to retain detailed context. Identify dependent alerts and dashboards
+  and define a before/after verification and rollback plan. Do not change collectors.
+related_skills: [observability-instrumentation, slo-error-budget-planner]
+compatible_tools: [any]
+created_at: "2026-12-08T00:00:00.000Z"
+updated_at: "2026-12-08T00:00:00.000Z"

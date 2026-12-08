@@ -1,0 +1,29 @@
+id: web-traffic-anomaly-triage
+name: Web Traffic Anomaly Triage
+description: >-
+  Compares analytics events, CDN edge traffic, and origin logs to investigate
+  unexpected website traffic. Aligns time windows and measurement coverage,
+  separates served and mitigated requests, and distinguishes an observation
+  from a hypothesis about automation or user intent.
+category: ops
+tags: [analytics, cdn, traffic, incident-triage, origin-logs]
+author: {name: OpenModels Community, github: openmodelsrun, url: https://openmodels.run}
+recommended_models: [gpt-6-2-sol, gpt-6-1-terra, gemini-4-neon]
+modalities: {input: [text, file], output: [text]}
+complexity: intermediate
+use_cases:
+  - Explaining why analytics sessions rose while origin traffic remained flat
+  - Comparing targeted route traffic before and after an existing CDN rule
+  - Giving an incident owner an evidence-based next check without changing settings
+example_prompt: |
+  Investigate the spike using these read-only exports: [analytics, CDN, origin,
+  CPU/memory and error summaries, known rule changes, timezones].
+
+  Align complete minutes and show totals, affected paths, cache and challenge
+  outcomes, 5xx, and request aborts. Identify origin gaps and where requests
+  cannot be attributed to a hostname. Give competing explanations and confidence
+  levels. Recommend the next reversible check; do not change settings or expose IPs.
+related_skills: [log-analysis, incident-response, analytics-instrumentation]
+compatible_tools: [any]
+created_at: "2026-12-08T00:00:00.000Z"
+updated_at: "2026-12-08T00:00:00.000Z"

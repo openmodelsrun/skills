@@ -1,0 +1,29 @@
+id: multilingual-seo-validation
+name: Multilingual SEO Validation
+description: >-
+  Checks indexability across localized web routes by comparing effective
+  canonicals, reciprocal hreflang links, language tags, redirects, robots
+  directives, and sitemap URLs. Distinguishes untranslated content and intentional
+  fallback routes from actually published locale pages.
+category: testing
+tags: [seo, hreflang, sitemap, localization, redirects]
+author: {name: OpenModels Community, github: openmodelsrun, url: https://openmodels.run}
+recommended_models: [gpt-6-2-sol, gpt-6-1-terra, gemini-4-neon]
+modalities: {input: [text, file], output: [text]}
+complexity: intermediate
+use_cases:
+  - Validating a French or Portuguese launch before submission to search engines
+  - Checking locale URLs after a canonical hostname migration
+  - Finding non-reciprocal hreflang or advertised pages that return redirects
+example_prompt: |
+  Audit localized routing from this URL matrix and response evidence:
+  [default locale, published locales, URLs, HTML head, status, robots and sitemap].
+
+  For each page, record the effective status, robots behavior, canonical,
+  reciprocal alternates, lang, and sitemap presence. Flag locale links to
+  redirect chains, unavailable pages, or untranslated fallbacks. Group issues by
+  root cause and provide expected URLs and repeatable read-only acceptance checks.
+related_skills: [localization-helper, seo-content-optimizer, test-plan-writer]
+compatible_tools: [any]
+created_at: "2026-12-08T00:00:00.000Z"
+updated_at: "2026-12-08T00:00:00.000Z"

@@ -1,0 +1,29 @@
+id: postgres-restore-rehearsal
+name: PostgreSQL Restore Rehearsal
+description: >-
+  Designs or reviews a restore drill on an isolated database. Checks backup
+  identity, versions, extensions, restore completeness, and a restricted
+  application smoke test before measuring recovery objectives and documenting
+  any remaining risks. Does not replace or test against the live database.
+category: ops
+tags: [postgresql, backups, restore, recovery, rollback]
+author: {name: OpenModels Community, github: openmodelsrun, url: https://openmodels.run}
+recommended_models: [gpt-6-2-sol, claude-opus-5-5, gpt-6-1-terra]
+modalities: {input: [text, file], output: [text]}
+complexity: advanced
+use_cases:
+  - Confirming a PostgreSQL backup is usable before a database-backed release
+  - Evaluating recovery time on a restricted, temporary PostgreSQL instance
+  - Defining acceptance checks for a point-in-time restore
+example_prompt: |
+  Design a restore rehearsal given [backup format, PostgreSQL versions,
+  extensions, RPO/RTO, isolated target, data retention and smoke checks].
+
+  Name preflight checks that prove the target is not production. Give restore
+  and verification stages, expected counts and invariants, timing, and stop
+  conditions. Keep sensitive data confined to the rehearsal. Plan cleanup only
+  for artifacts or databases created for the drill and require approval to execute.
+related_skills: [disaster-recovery-planner, database-migration-planning, runbook-generator]
+compatible_tools: [any]
+created_at: "2026-12-08T00:00:00.000Z"
+updated_at: "2026-12-08T00:00:00.000Z"

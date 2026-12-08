@@ -1,0 +1,29 @@
+id: experiment-sample-ratio-diagnosis
+name: Experiment Sample Ratio Diagnosis
+description: >-
+  Checks whether experiment enrollment matches its intended allocation before
+  interpreting outcomes. Investigates assignment versus exposure, metric
+  joins, deduplication, ramp changes and missing groups without confusing
+  an allocation anomaly with product lift.
+category: data
+tags: [experiments, sample-ratio-mismatch, product-analytics, experimentation, statistics]
+author: {name: OpenModels Community, github: openmodelsrun, url: https://openmodels.run}
+recommended_models: [gpt-6-2-sol, gpt-6-1-terra, gemini-4-neon]
+modalities: {input: [text, file], output: [text]}
+complexity: intermediate
+use_cases:
+  - Finding why an A/B split differs from the configured allocation
+  - Separating event logging loss from assignment drift
+  - Deciding whether an experiment readout should be paused
+example_prompt: |
+  Diagnose an allocation mismatch from [expected split, sampled units by
+  variant and interval, ramp schedule, assignment/exposure definitions].
+
+  Check test assumptions, compare observed with expected counts by stable phase,
+  and show the statistical test or why it is inappropriate. Inspect joins,
+  duplicate units, filtering and device/locale splits for plausible explanations.
+  Say what evidence would unblock interpretation. Do not claim lift from a broken split.
+related_skills: [ab-test-setup, hypothesis-generation, analytics-instrumentation]
+compatible_tools: [any]
+created_at: "2026-12-08T00:00:00.000Z"
+updated_at: "2026-12-08T00:00:00.000Z"

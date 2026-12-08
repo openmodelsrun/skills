@@ -1,0 +1,30 @@
+id: provider-price-reconciliation
+name: Provider Price Reconciliation
+description: >-
+  Reconciles published LLM prices with a registry entry, invoice, or procurement
+  quote at the exact API route and service tier. Separates input, output, cache,
+  batch, long-context, regional, and conditional rates without filling unknowns
+  with zero or treating temporary discounts as list prices.
+category: data
+tags: [llm-pricing, reconciliation, api-routes, billing, sources]
+author: {name: OpenModels Community, github: openmodelsrun, url: https://openmodels.run}
+recommended_models: [gpt-6-2-sol, gpt-6-1-terra, gemini-4-neon]
+modalities: {input: [text, file], output: [text, file]}
+complexity: intermediate
+use_cases:
+  - Checking catalog token prices against provider pricing pages
+  - Reconciling an invoice line with the billable API tier and token unit
+  - Recording a verified price change without overwriting conditional rates
+example_prompt: |
+  Reconcile these price records against the attached provider sources.
+  Inputs: [records, API model IDs, routes, regions, tiers, effective dates, source excerpts]
+
+  Return a table with the exact route, billable unit, published input/output,
+  cache and batch prices where documented, effective date, source, and discrepancy.
+  Label negotiated, volume-based, and promotional rates separately. Mark missing
+  values as unknown and do not normalize currencies without a dated FX source.
+  Propose a minimal update and list inconsistencies that still need confirmation.
+related_skills: [llm-cost-optimizer, fact-checker]
+compatible_tools: [any]
+created_at: "2026-12-08T00:00:00.000Z"
+updated_at: "2026-12-08T00:00:00.000Z"

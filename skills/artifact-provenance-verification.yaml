@@ -1,0 +1,29 @@
+id: artifact-provenance-verification
+name: Artifact Provenance Verification
+description: >-
+  Checks a container image, package, binary, or build artifact against expected
+  digests, signer identity, build evidence and declared source revision.
+  Distinguishes a matching digest from a trusted publisher or build and
+  surfaces missing or unverifiable evidence before installation.
+category: security
+tags: [supply-chain, provenance, signatures, artifacts, release-gates]
+author: {name: OpenModels Community, github: openmodelsrun, url: https://openmodels.run}
+recommended_models: [gpt-6-2-sol, claude-opus-5-5, gpt-6-1-terra]
+modalities: {input: [text, file], output: [text]}
+complexity: advanced
+use_cases:
+  - Validating that a container digest matches an authorized release build
+  - Reviewing an attestation without executing the downloaded artifact
+  - Identifying publication or signer changes during a dependency upgrade
+example_prompt: |
+  Verify the provenance claim for [artifact references, digests, expected
+  source repo/revision, allowed signer, attestations, build policy].
+
+  Report digest, signer, issuer, source revision, and policy match separately.
+  Identify which claims the supplied evidence actually proves, any gaps in
+  trust roots or attestations, and whether the artifact should be held for review.
+  Do not execute the artifact, publish anything, or substitute a mutable tag for a digest.
+related_skills: [sbom-generator, dependency-auditor, security-audit]
+compatible_tools: [any]
+created_at: "2026-12-08T00:00:00.000Z"
+updated_at: "2026-12-08T00:00:00.000Z"

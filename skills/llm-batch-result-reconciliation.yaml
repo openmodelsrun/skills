@@ -1,0 +1,28 @@
+id: llm-batch-result-reconciliation
+name: LLM Batch Result Reconciliation
+description: >-
+  Reconciles completed, failed, expired, and missing LLM batch items against
+  a client manifest. Detects duplicate task IDs, separates item failures from
+  transport failures, and drafts a retry manifest that does not rebill completed jobs.
+category: data
+tags: [batch-inference, reconciliation, jsonl, retries, llm-operations]
+author: {name: OpenModels Community, github: openmodelsrun, url: https://openmodels.run}
+recommended_models: [gpt-6-2-sol, gpt-6-1-terra, gemini-4-neon]
+modalities: {input: [text, file], output: [text, file]}
+complexity: intermediate
+use_cases:
+  - Recovering missing work from a partly completed batch
+  - Reconciling output and error files after out-of-order job completion
+  - Preparing a narrowly scoped retry manifest with deduplication rules
+example_prompt: |
+  Reconcile these batch files: [request manifest, result file, error file,
+  provider statuses, ID format and retry rules].
+
+  Join by the declared stable item ID, never by line order. Report input,
+  successful, failed, unknown, and duplicate counts and evidence for each.
+  Draft a retry manifest only for confirmed eligible IDs and explain how to
+  resolve ambiguous items first. Do not resubmit the batch or include raw secrets.
+related_skills: [batch-inference-planner, data-quality-validator]
+compatible_tools: [any]
+created_at: "2026-12-08T00:00:00.000Z"
+updated_at: "2026-12-08T00:00:00.000Z"
