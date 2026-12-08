@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-08
+
 ### Added
 
 - Ten OpenModels Community workflows covering provider price reconciliation and model retirement, web traffic triage, multilingual SEO, batch result reconciliation, telemetry cardinality, server-render cache review, experiment allocation, PostgreSQL restore rehearsal, and artifact provenance.
