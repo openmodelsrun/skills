@@ -169,7 +169,7 @@ Validation checks:
 Skills are ingested into the OpenModels platform and available via:
 
 - **Web UI** — browse, filter, and search at [openmodels.run/skills](https://openmodels.run/skills)
-- **API** — query programmatically via `/api/v1/skills`
+- **API** — query the [skills endpoint](https://api.openmodels.run/api/skills) or see the [Skills API reference](https://docs.openmodels.run/api-reference/skills).
 - **Cross-references** — skills link to models, models link to skills
 
 ## License
